@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kink yan</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Great+Vibes&family=Montserrat:wght@300;400&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --gold: #D4AF37;
+            --cream: #FDFBF7;
+            --charcoal: #333333;
+        }
+
+        body {
+            background-color: var(--cream);
+            color: var(--charcoal);
+            font-family: 'Montserrat', sans-serif;
+            overflow-x: hidden;
+        }
+
+        .font-serif-elegant { font-family: 'Playfair Display', serif; }
+        .font-script { font-family: 'Great Vibes', cursive; }
+
+        /* Animasi Kelopak Bunga/Konfeti Elegan */
+        .petal {
+            position: fixed;
+            top: -10%;
+            user-select: none;
+            pointer-events: none;
+            z-index: 50;
+            animation: fall linear forwards;
+        }
+
+        @keyframes fall {
+            to {
+                transform: translateY(110vh) rotate(360deg);
+            }
+        }
+
+        .hero-gradient {
+            background: linear-gradient(rgba(253, 251, 247, 0.85), rgba(253, 251, 247, 0.85)), 
+                        url('https://images.unsplash.com/photo-1502602898657-3e91760cbb34?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+
+        .fade-in {
+            animation: fadeIn 2.5s ease-in-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .btn-elegant {
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            border: 1px solid var(--gold);
+            color: var(--gold);
+        }
+
+        .btn-elegant:hover {
+            background-color: var(--gold);
+            color: white;
+            letter-spacing: 2px;
+            box-shadow: 0 10px 20px rgba(212, 175, 55, 0.2);
+        }
+
+        .glass {
+            background: rgba(255, 255, 255, 0.6);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(212, 175, 55, 0.15);
+        }
+
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 3px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: var(--gold);
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header / Navbar -->
+    <nav class="fixed w-full z-40 px-8 py-6 flex justify-between items-center">
+        <div class="text-[10px] tracking-[0.4em] font-light text-gray-400">Indonesia / 2026</div>
+        <div class="font-serif-elegant italic text-2xl tracking-widest">karta ganteng.</div>
+        <div class="text-[10px] tracking-[0.4em] font-light uppercase text-gray-400">Pour Toi</div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="relative h-screen flex flex-col justify-center items-center text-center px-4 hero-gradient">
+        <div class="fade-in max-w-3xl">
+            <p class="text-xs uppercase tracking-[0.6em] mb-6 text-gray-400 italic">Un Moment Spécial</p>
+            <h1 class="font-serif-elegant text-2xl md:text-8xl mb-4 font-light">Dwiyan R. S.</h1>
+            <h2 class="font-script text-4xl md:text-6xl text-[#D4AF37] opacity-90">Joyeux Anniversaire</h2>
+            <div class="mt-16 h-24 w-[1px] bg-[#D4AF37] mx-auto opacity-30"></div>
+        </div>
+    </section>
+
+    <!-- Message Section -->
+    <section class="py-32 px-8 max-w-3xl mx-auto text-center border-b border-gray-100">
+        <div class="mb-12">
+            <span class="text-[10px] tracking-[0.5em] text-[#D4AF37] uppercase font-semibold">La Lettre</span>
+        </div>
+        <p class="font-serif-elegant text-2xl md:text-4xl leading-relaxed italic text-gray-800 mb-10">
+            Infokan kudaps
+        </p>
+        <div class="flex items-center justify-center space-x-4">
+            <div class="h-[1px] w-8 bg-gray-200"></div>
+            <p class="font-light text-gray-400 uppercase tracking-[0.3em] text-[10px]">kink</p>
+            <div class="h-[1px] w-8 bg-gray-200"></div>
+        </div>
+    </section>
+
+    <!-- Interactive Wishes Section -->
+    <section class="py-32 px-8 bg-[#FDFBF7] relative">
+        <div class="max-w-xl mx-auto glass p-12 rounded-sm shadow-2xl relative z-10">
+            <div class="text-center mb-10">
+                <h3 class="font-serif-elegant text-3xl italic mb-2">Adage</h3>
+                <p class="text-[10px] uppercase tracking-widest text-gray-400 font-light">Tuliskan Pesan Disini baru nganre</p>
+            </div>
+
+            <div id="wish-container" class="space-y-8 mb-12 max-h-80 overflow-y-auto pr-4 custom-scrollbar">
+                <!-- Ucapan awal -->
+                <div class="border-b border-gray-100 pb-6">
+                    <p class="italic text-gray-600 font-serif-elegant text-lg mb-2">"Bonne fête, Dwiyan. tetaplah waras"</p>
+                    <div class="flex justify-between items-center">
+                        <span class="text-[9px] text-gray-400 uppercase tracking-[0.2em] font-medium">- Warga HI Unhas</span>
+                        <span class="text-[9px] text-[#D4AF37]">✨</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="space-y-6">
+                <div class="group">
+                    <input type="text" id="nameInput" placeholder="NAMA ANDA" class="w-full bg-transparent border-b border-gray-200 py-3 focus:border-[#D4AF37] outline-none text-[11px] tracking-widest transition-all uppercase">
+                </div>
+                <div class="group">
+                    <textarea id="wishInput" placeholder="Pesan dan Kesan..." class="w-full bg-transparent border-b border-gray-200 py-3 focus:border-[#D4AF37] outline-none text-[11px] tracking-widest transition-all uppercase" rows="2"></textarea>
+                </div>
+                <button onclick="addWish()" class="w-full py-4 btn-elegant uppercase text-[10px] tracking-[0.4em] mt-6 font-semibold">Kirim</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-20 text-center bg-white">
+        <div class="mb-6 opacity-30">
+            <svg class="w-8 h-8 mx-auto" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+            </svg>
+        </div>
+        <p class="font-serif-elegant italic text-2xl text-[#D4AF37] mb-4">Dwiyan Rahmatullah Syahputra</p>
+        <p class="text-[9px] uppercase tracking-[0.5em] text-gray-400">Édition Limitée • Joyeux Anniversaire 2026</p>
+    </footer>
+
+    <!-- Audio Player Toggle -->
+    <div class="fixed bottom-10 left-10 z-50">
+        <button id="musicToggle" class="w-14 h-14 rounded-full glass border border-[#D4AF37]/30 flex items-center justify-center text-[#D4AF37] hover:scale-110 transition-all duration-500 group shadow-lg">
+            <div class="absolute inset-0 rounded-full border border-[#D4AF37] opacity-0 group-hover:scale-125 group-hover:opacity-10 transition-all duration-700"></div>
+            <svg id="playIcon" xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
+                <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM9.555 7.168A1 1 0 008 8v4a1 1 0 001.555.832l3-2a1 1 0 000-1.664l-3-2z" clip-rule="evenodd" />
+            </svg>
+        </button>
+    </div>
+
+    <script>
+        // Animasi Kelopak Bunga (Petals) & Partikel Cahaya
+        function createPetal() {
+            const petal = document.createElement('div');
+            petal.className = 'petal';
+            petal.style.left = Math.random() * 100 + 'vw';
+            petal.style.animationDuration = (Math.random() * 4 + 6) + 's';
+            petal.style.opacity = Math.random() * 0.6;
+            
+            const types = ['🌸', '✨', '', '✧', '◦'];
+            petal.innerText = types[Math.floor(Math.random() * types.length)];
+            petal.style.fontSize = (Math.random() * 12 + 8) + 'px';
+            petal.style.filter = 'blur(0.5px)';
+
+            document.body.appendChild(petal);
+
+            setTimeout(() => {
+                petal.remove();
+            }, 10000);
+        }
+
+        setInterval(createPetal, 600);
+
+        // Fungsi Tambah Ucapan
+        function addWish() {
+            const nameInput = document.getElementById('nameInput');
+            const wishInput = document.getElementById('wishInput');
+            const container = document.getElementById('wish-container');
+
+            if (nameInput.value.trim() && wishInput.value.trim()) {
+                const wishDiv = document.createElement('div');
+                wishDiv.className = 'border-b border-gray-100 pb-6 fade-in';
+                wishDiv.innerHTML = `
+                    <p class="italic text-gray-600 font-serif-elegant text-lg mb-2">"${wishInput.value}"</p>
+                    <div class="flex justify-between items-center">
+                        <span class="text-[9px] text-gray-400 uppercase tracking-[0.2em] font-medium">- ${nameInput.value}</span>
+                        <span class="text-[9px] text-[#D4AF37]">✨</span>
+                    </div>
+                `;
+                container.prepend(wishDiv);
+                
+                // Animasi scroll halus ke atas kontainer
+                container.scrollTo({ top: 0, behavior: 'smooth' });
+                
+                // Clear input
+                nameInput.value = '';
+                wishInput.value = '';
+            }
+        }
+
+        // Music Toggle Simulation
+        let isPlaying = false;
+        const musicToggle = document.getElementById('musicToggle');
+        const playIcon = document.getElementById('playIcon');
+
+        musicToggle.addEventListener('click', () => {
+            isPlaying = !isPlaying;
+            if (isPlaying) {
+                playIcon.innerHTML = `<path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zM7 8a1 1 0 012 0v4a1 1 0 11-2 0V8zm5-1a1 1 0 00-1 1v4a1 1 0 102 0V8a1 1 0 00-1-1z" clip-rule="evenodd" />`;
+            } else {
+                playIcon.innerHTML = `<path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM9.555 7.168A1 1 0 008 8v4a1 1 0 001.555.832l3-2a1 1 0 000-1.664l-3-2z" clip-rule="evenodd" />`;
+            }
+        });
+    </script>
+</body>
+</html>
